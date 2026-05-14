@@ -1,0 +1,145 @@
+/* 1. Өнгөний хувьсагчид */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent-color: #2563eb; /* Цэнхэр */
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --nav-bg: #2563eb;
+  --nav-text: #ffffff;
+}
+
+/* 2. Dark Mode-ийн өнгөнүүд */
+body.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-color: #3b82f6;
+  --border-color: #334155;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --nav-bg: #0f172a;
+  --nav-text: #f8fafc;
+}
+
+/* 3. Үндсэн тохиргоо */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 4. Layout & UI Components */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* NavBar Styling */
+.navbar {
+  background-color: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: var(--nav-text);
+  text-decoration: none;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.nav-link:hover, .nav-link.active {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Card Styling */
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  /* Доод талын картуудаас тусгаарлах үндсэн зай */
+  margin-bottom: 1.5rem;
+}
+
+/* Button Styling */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Form Elements */
+input, textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  /* INPUT ба ADD TASK товч хоорондын зай */
+  margin-bottom: 1.2rem; 
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* 5. Тусгайлан нэмсэн зайнууд (Spacings) */
+
+/* "Add Task" хэсгийг доорх жагсаалтаас холдуулах */
+.task-form-wrapper {
+  margin-bottom: 2.5rem; /* Скриншот дээрх наалдсан зайг 40px болгож нээнэ */
+}
+
+/* Жагсаалт доторх Task-ууд хоорондын зайг удирдаж өгөх */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem; /* Картууд хоорондоо ижил зайтай байна */
+}
+
+/* Utils */
+.text-center { text-align: center; }
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
